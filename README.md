@@ -3,19 +3,18 @@
 [![CI](https://github.com/Oefenweb/ansible-haproxy/workflows/CI/badge.svg)](https://github.com/Oefenweb/ansible-haproxy/actions?query=workflow%3ACI)
 [![Ansible Galaxy](http://img.shields.io/badge/ansible--galaxy-haproxy-blue.svg)](https://galaxy.ansible.com/Oefenweb/haproxy)
 
-Set up (the latest version of) [HAProxy](http://www.haproxy.org/) in Ubuntu systems.
+Set up [HAProxy](http://www.haproxy.org/) in Ubuntu and Debian 13 systems.
 
 #### Requirements
 
 * `python-apt`
-* `software-properties-common` (will be installed)
-* `dirmngr` (will be installed)
+* `software-properties-common` and `dirmngr` (installed when the PPA is enabled on Ubuntu)
 
 #### Variables
 
-* `haproxy_use_ppa`: [default: `true`]: Whether or not to add the PPA (for installation)
+* `haproxy_use_ppa`: [default: `false`]: Whether or not to add the versioned HAProxy PPA (for installation). This is only supported on Ubuntu 20.04 or newer; otherwise, the distribution package source is used.
 
-* `haproxy_version`: [default: `2.0`]: Version to install (e.g. `1.5` ... `2.8`)
+* `haproxy_version`: [default: `3.5`]: HAProxy version targeted by the role (e.g. `1.5` ... `3.5`). On Ubuntu 20.04 or newer, the PPA is used to install this version when `haproxy_use_ppa` is enabled.
 
 * `haproxy_install`: [default: `[]`]: Additional packages to install (e.g. `socat`)
 

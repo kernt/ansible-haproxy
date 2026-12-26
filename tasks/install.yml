@@ -1,11 +1,32 @@
 # tasks file
 ---
+- name: install | reject PPA on non-Ubuntu systems
+  ansible.builtin.fail:
+    msg: "The HAProxy PPA is only supported on Ubuntu; set haproxy_use_ppa to false on other systems."
+  when:
+    - haproxy_use_ppa | bool
+    - ansible_facts['distribution'] != 'Ubuntu'
+  tags:
+    - haproxy-install-add-repository
+
+- name: install | reject PPA on unsupported Ubuntu versions
+  ansible.builtin.fail:
+    msg: "The HAProxy PPA requires Ubuntu 20.04 or newer."
+  when:
+    - haproxy_use_ppa | bool
+    - ansible_facts['distribution'] == 'Ubuntu'
+    - ansible_facts['distribution_version'] is version('20.04', '<')
+  tags:
+    - haproxy-install-add-repository
+
 - name: install | dependencies (pre)
   ansible.builtin.apt:
     name: "{{ haproxy_dependencies_pre }}"
     state: "{{ apt_install_state | default('latest') }}"
     update_cache: true
     cache_valid_time: "{{ apt_update_cache_valid_time | default(3600) }}"
+  when:
+    - haproxy_use_ppa | bool
   tags:
     - haproxy-repository-install-dependencies
 
@@ -15,7 +36,8 @@
     update_cache: true
   when:
     - haproxy_use_ppa | bool
-    - ansible_facts['lsb']['release'] => "20.04"
+    - ansible_facts['distribution'] == 'Ubuntu'
+    - ansible_facts['distribution_version'] is version('20.04', '>=')
   tags:
     - haproxy-install-add-repository
 

@@ -32,5 +32,6 @@
     weekday: "{{ haproxy_letsencrypt_ocsp_deploy_job.weekday | default('*') }}"
     cron_file: haproxy-letsencrypt-ocsp-deploy
     user: root
+  when: haproxy_letsencrypt_ocsp_deploy_job | length > 0
   tags:
     - haproxy-letsencrypt-cron-ocsp-deploy

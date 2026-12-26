@@ -4,13 +4,16 @@ galaxy_info:
   author: oefenweb
   role_name: haproxy
   company: oefenweb.nl B.V.
-  description: set up the latest version of HAProxy in Ubuntu systems
+  description: set up HAProxy in Ubuntu and Debian systems
   license: MIT
   min_ansible_version: 2.10.0
   platforms:
     - name: ubuntu
       versions:
         - all
+    - name: Debian
+      versions:
+        - trixie
   galaxy_tags:
     - system
     - clustering
